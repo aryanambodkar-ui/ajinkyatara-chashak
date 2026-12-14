@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ajinkyatara Chashak | Mallakhamb Championship</title>
+  <link rel="stylesheet" href="style.css">
+<link rel="icon" type="image/png" href="logo.png">
+</head>
+<body>
+ <header class="topbar">
+  <div class="header-top-row">
+    <a class="brand" href="#"><img src="logo.png" alt="Logo" style="height: 36px; width: auto; border-radius: 6px;"><span><b>AJINKYATARA</b><small>CHASHAK · MALLAKHAMB</small></span></a>
+
+    <div class="dev-credit-bar">
+      Site Developed by<br>
+      - <a href="https://www.instagram.com/aryan.ambodkar_?jplx=emplcDRwYWp1cWlt" target="_blank" rel="noopener noreferrer">Aryan Ambodkar</a>
+    </div>
+  </div>
+
+  <nav><a href="#overview">Overview</a><a href="#results">Results</a></nav>
+<button class="outline" id="loginOpen">Admin Login</button>
+  <button class="outline hidden" id="logoutBtn">Log out</button>
+</header>
+<main>
+  <section class="hero">
+    <div class="hero-copy"><span class="eyebrow">THE SPIRIT OF STRENGTH · BALANCE · DISCIPLINE</span>
+      <h1>AJINKYATARA<br><em>CHASHAK</em></h1>
+      <p>A celebration of strength, precision and tradition. Follow the athletes, scores and team standings in one place.</p>
+      <a class="primary" href="#results">View live results <span>↗</span></a>
+    </div>
+   <div class="hero-art">
+  <img src="logo.png" alt="Ajinkyatara Chashak Logo" class="hero-logo">
+</div>
+
+  </section>
+
+  <section class="stats" id="overview">
+    <div><span>REGISTERED TEAMS</span><b id="teamCount">0</b></div><div><span>ATHLETES</span><b id="athleteCount">0</b></div><div><span>SCORES ENTERED</span><b id="scoreCount">0</b></div><div><span>EVENTS</span><b>02</b></div>
+  </section>
+
+  <section class="section" id="teams">
+    <div class="section-head"><div><span class="eyebrow">COMPETITION DIRECTORY</span><h2>Participating teams</h2></div><span class="section-note">01 / TEAMS</span></div>
+    <div id="teamsGrid" class="team-grid"><p class="muted">No teams registered yet.</p></div>
+  </section>
+
+  <section class="section" id="athletes">
+  <div class="player-search-box">
+  <input type="text" id="playerSearchInput" placeholder="Search athlete by name, team, or event..." onkeyup="filterPlayers()">
+</div>
+
+<div class="age-group-buttons">
+  <button type="button" class="age-btn" onclick="openAgePopup('Under 6 Boys')">Under 6 Boys</button>
+  <button type="button" class="age-btn" onclick="openAgePopup('Under 6 Girls')">Under 6 Girls</button>
+  <button type="button" class="age-btn" onclick="openAgePopup('Under 8 Boys')">Under 8 Boys</button>
+  <button type="button" class="age-btn" onclick="openAgePopup('Under 8 Girls')">Under 8 Girls</button>
+  <button type="button" class="age-btn" onclick="openAgePopup('Under 10 Boys')">Under 10 Boys</button>
+  <button type="button" class="age-btn" onclick="openAgePopup('Under 10 Girls')">Under 10 Girls</button>
+  <button type="button" class="age-btn" onclick="openAgePopup('Under 12 Boys')">Under 12 Boys</button>
+  <button type="button" class="age-btn" onclick="openAgePopup('Under 12 Girls')">Under 12 Girls</button>
+  <button type="button" class="age-btn" onclick="openAgePopup('Under 14 Boys')">Under 14 Boys</button>
+  <button type="button" class="age-btn" onclick="openAgePopup('Under 14 Girls')">Under 14 Girls</button>
+  <button type="button" class="age-btn" onclick="openAgePopup('Under 18 Boys')">Under 18 Boys</button>
+  <button type="button" class="age-btn" onclick="openAgePopup('Under 16 Girls')">Under 16 Girls</button>
+</div>
+
+
+    <div class="section-head"><div><span class="eyebrow">THE COMPETITORS</span><h2>Registered athletes</h2></div><span class="section-note">02 / ATHLETES</span></div>
+    <div class="table-wrap"><table><thead><tr><th>ATHLETE</th><th>TEAM</th><th>AGE</th><th>EVENT</th><th></th></tr></thead><tbody id="athleteRows"><tr><td colspan="5" class="muted">No athletes registered yet.</td></tr></tbody></table></div>
+  </section>
+
+  <section class="section results-section" id="results">
+    <div class="section-head"><div><span class="eyebrow">THE SCOREBOARD</span><h2>Competition results</h2></div><span class="live-tag"><i></i> UPDATED LIVE</span></div>
+    <div class="results-grid">
+      <div class="panel"><div class="panel-title"><h3>Individual rankings</h3><span>BY TOTAL SCORE</span></div><div id="individualResults" class="ranking-list"><p class="muted">Scores will appear here.</p></div></div>
+      <div class="panel"><div class="panel-title"><h3>Team championship</h3><span>COMBINED TOTAL</span></div><div id="teamResults" class="ranking-list"><p class="muted">Team totals will appear here.</p></div></div>
+    </div>
+  </section>
+
+  <section class="section admin-section hidden" id="adminPanel">
+    <div class="section-head"><div><span class="eyebrow">CONTROL CENTRE</span><h2>Competition management</h2></div><span class="admin-badge" id="roleBadge">ADMIN</span></div>
+    <div class="management-grid"><form class="panel form-panel" id="teamForm"><h3>Register a team</h3><label>Team name<input name="name" required placeholder="e.g. Mumbai District"></label><label>Coach name<input name="coach" placeholder="Coach / manager"></label><button class="primary" type="submit">Add team</button></form>
+<form class="panel form-panel" id="athleteForm"><h3>Register an athlete</h3><label>Full name<input name="name" required placeholder="Athlete name"></label><div class="two-col"><label>Age Group<select name="age" required><option value="">Select age group</option><option value="Under 6 Boys">Under 6 Boys</option><option value="Under 6 Girls">Under 6 Girls</option><option value="Under 8 Boys">Under 8 Boys</option><option value="Under 8 Girls">Under 8 Girls</option><option value="Under 10 Boys">Under 10 Boys</option><option value="Under 10 Girls">Under 10 Girls</option><option value="Under 12 Boys">Under 12 Boys</option><option value="Under 12 Girls">Under 12 Girls</option><option value="Under 14 Boys">Under 14 Boys</option><option value="Under 14 Girls">Under 14 Girls</option><option value="Under 18 Boys">Under 18 Boys</option><option value="Under 16 Girls">Under 16 Girls</option></select></label><label>Event<select name="category"><option value="Pole">Boys · Pole</option><option value="Rope">Girls · Rope</option></select></label></div><label>Team<select name="teamId" id="teamSelect" required><option value="">Select team</option></select></label><button class="primary" type="submit">Add athlete</button></form>
+
+      <form class="panel form-panel" id="scoreForm">
+  <h3>Enter / update score</h3>
+
+  <label>
+    Athlete
+    <select name="athleteId" id="athleteSelect" required>
+      <option value="">Select athlete</option>
+    </select>
+  </label>
+
+  <label>
+    Final Score (0–10)
+    <input name="score" type="number" min="0" max="30" step="0.01" required placeholder="Enter final score">
+  </label>
+
+  <button class="primary" type="submit">Save score</button>
+</form>
+    </div>
+<p class="hint">Admin can register teams, register athletes, and enter or update scores. Public visitors can view results.</p>
+  </section>
+</main>
+<footer><div class="brand"><span class="brand-mark">AC</span><span><b>AJINKYATARA CHASHAK</b><small>MALLAKHAMB CHAMPIONSHIP</small></span></div><span>STRENGTH IN TRADITION. EXCELLENCE IN PERFORMANCE.</span></footer>
+<div class="modal hidden" id="loginModal">
+  <div class="modal-card">
+    <button class="close" id="loginClose">&times;</button>
+    <span class="eyebrow">RESTRICTED ACCESS</span>
+    <h3>Admin Login</h3>
+    <form id="loginForm">
+      <input type="hidden" name="role" value="admin">
+      <label>Admin Password
+        <div style="position: relative; display: flex; align-items: center;">
+          <input type="password" id="adminPasswordInput" name="password" required placeholder="Enter admin password" style="width: 100%; padding-right: 38px;">
+          <button type="button" id="togglePasswordBtn" aria-label="Show password" style="position: absolute; right: 8px; background: none; border: none; cursor: pointer; font-size: 16px; padding: 4px;">👁️</button>
+        </div>
+      </label>
+      <button class="primary" type="submit">Log in</button>
+    </form>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+<script src="app.js"></script>
+<script>
+function filterPlayers() {
+  const input = document.getElementById('playerSearchInput').value.toLowerCase();
+  const rows = document.querySelectorAll('#athletes tbody tr');
+  rows.forEach(row => {
+    row.style.display = row.textContent.toLowerCase().includes(input) ? '' : 'none';
+  });
+}
+
+function openAgePopup(groupName) {
+  const overlay = document.getElementById('ageModalOverlay');
+  const title = document.getElementById('modalGroupTitle');
+  const summary = document.getElementById('modalGroupSummary');
+  const tbody = document.getElementById('modalAthletesBody');
+
+  title.textContent = groupName;
+  tbody.innerHTML = '';
+
+  const allRows = document.querySelectorAll('#athletes tbody tr');
+  let matchCount = 0;
+
+  allRows.forEach(row => {
+    if (row.textContent.toLowerCase().includes(groupName.toLowerCase())) {
+      const clonedRow = row.cloneNode(true);
+      tbody.appendChild(clonedRow);
+      matchCount++;
+    }
+  });
+
+  if (matchCount === 0) {
+    summary.textContent = 'No athletes registered in ' + groupName + ' yet.';
+  } else {
+    summary.textContent = 'Showing ' + matchCount + ' registered athlete(s) in ' + groupName + ':';
+  }
+
+  overlay.style.display = 'flex';
+}
+
+function closeAgePopup(event) {
+  if (!event || event.target.id === 'ageModalOverlay' || event.target.classList.contains('modal-close')) {
+    document.getElementById('ageModalOverlay').style.display = 'none';
+  }
+}
+</script>
+
+<!-- Age Group Details Popup Modal -->
+<div id="ageModalOverlay" class="modal-overlay" onclick="closeAgePopup(event)">
+  <div class="modal-card">
+    <div class="modal-header">
+      <div>
+        <span class="eyebrow">CATEGORY DETAILS</span>
+        <h3 id="modalGroupTitle">Age Group</h3>
+      </div>
+      <button type="button" class="modal-close" onclick="closeAgePopup()">&times;</button>
+    </div>
+    <p id="modalGroupSummary" class="modal-summary"></p>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>ATHLETE</th>
+            <th>TEAM</th>
+            <th>AGE</th>
+            <th>EVENT</th>
+          </tr>
+        </thead>
+        <tbody id="modalAthletesBody"></tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+</body></html>

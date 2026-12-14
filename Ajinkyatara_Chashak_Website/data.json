@@ -1,0 +1,111 @@
+{
+  "teams": [
+    {
+      "id": "1796062363566-ou1n12",
+      "name": "BSCC",
+      "coach": "Ashish Deval",
+      "createdAt": "2026-11-30T18:12:43.566Z"
+    },
+    {
+      "id": "1796238907238-xq2yxd",
+      "name": "DSF",
+      "coach": "Mukesh Velonde",
+      "createdAt": "2026-12-02T19:15:07.238Z"
+    },
+    {
+      "id": "1796408875031-eir72h",
+      "name": "Shailendra",
+      "coach": "Sankalpa Bohir",
+      "createdAt": "2026-12-04T18:27:55.031Z"
+    }
+  ],
+  "athletes": [
+    {
+      "id": "1796408725148-1ljjdi",
+      "name": "Aryan Ambodkar",
+      "age": "Under 18 Boys",
+      "category": "Pole",
+      "teamId": "1796062363566-ou1n12"
+    },
+    {
+      "id": "1796408884993-as3nla",
+      "name": "Niranjan Amrute",
+      "age": "Under 18 Boys",
+      "category": "Pole",
+      "teamId": "1796062363566-ou1n12"
+    },
+    {
+      "id": "1796408911009-09oalc",
+      "name": "Sameeksha Suradkar",
+      "age": "Under 16 Girls",
+      "category": "Rope",
+      "teamId": "1796408875031-eir72h"
+    },
+    {
+      "id": "1796409082393-2ktioh",
+      "name": "Mrugang Pathare",
+      "age": "Under 10 Boys",
+      "category": "Pole",
+      "teamId": "1796238907238-xq2yxd"
+    },
+    {
+      "id": "1796410395401-d6vj38",
+      "name": "Aryan Ambodkar",
+      "age": "Under 18 Boys",
+      "category": "Pole",
+      "teamId": "1796062363566-ou1n12"
+    },
+    {
+      "id": "1796410413367-jp51jt",
+      "name": "Amog",
+      "age": "Under 18 Boys",
+      "category": "Pole",
+      "teamId": "1796238907238-xq2yxd"
+    },
+    {
+      "id": "1796410431494-o8lrjv",
+      "name": "Dwarka",
+      "age": "Under 18 Boys",
+      "category": "Pole",
+      "teamId": "1796062363566-ou1n12"
+    }
+  ],
+  "scores": [
+    {
+      "id": "1796408743404-16q8qx",
+      "athleteId": "1796408725148-1ljjdi",
+      "total": 8.45,
+      "updatedAt": "2026-12-04T18:53:22.344Z"
+    },
+    {
+      "id": "1796408892936-k4prqh",
+      "athleteId": "1796408884993-as3nla",
+      "total": 8.4,
+      "updatedAt": "2026-12-04T18:28:12.936Z"
+    },
+    {
+      "id": "1796408919441-wtzuv0",
+      "athleteId": "1796408911009-09oalc",
+      "total": 8.55,
+      "updatedAt": "2026-12-04T18:28:39.441Z"
+    },
+    {
+      "id": "1796409090418-onm6qv",
+      "athleteId": "1796409082393-2ktioh",
+      "total": 7.8,
+      "updatedAt": "2026-12-04T18:31:30.418Z"
+    },
+    {
+      "id": "1796410422283-51nyca",
+      "athleteId": "1796410413367-jp51jt",
+      "total": 8.3,
+      "updatedAt": "2026-12-04T18:53:42.283Z"
+    },
+    {
+      "id": "1796410441201-dakgbq",
+      "athleteId": "1796410431494-o8lrjv",
+      "total": 8.55,
+      "updatedAt": "2026-12-04T18:54:01.201Z"
+    }
+  ]
+}
