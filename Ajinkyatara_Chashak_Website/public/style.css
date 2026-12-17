@@ -309,3 +309,93 @@ img {
   color: #d97706;
 }
 }
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+}
+
+.brand-text {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  line-height: 1.25;
+}
+
+.brand-title {
+  font-family: inherit;
+  font-weight: 700;
+  font-size: 13px;
+  letter-spacing: 0.14em;
+  color: var(--ink);
+}
+
+.brand-subtitle {
+  font-family: inherit;
+  font-weight: 500;
+  font-size: 10px;
+  letter-spacing: 0.16em;
+  color: var(--muted);
+  margin-top: 2px;
+}
+/* Upgraded Age Group Cards */
+.age-group-buttons {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 16px;
+  margin-top: 24px;
+}
+
+.age-btn {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20px 22px;
+  background: #ffffff;
+  border: 1px solid var(--line);
+  border-left: 5px solid var(--navy);
+  border-radius: 14px;
+  text-decoration: none;
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--ink);
+  letter-spacing: 0.02em;
+  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.04);
+  transition: all 0.22s ease;
+}
+
+/* Automatic Saffron accent for Girls categories */
+.age-btn[href*="Girls"] {
+  border-left-color: #f97316;
+}
+
+/* Arrow icon on the right */
+.age-btn::after {
+  content: "→";
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--muted);
+  transition: transform 0.22s ease, color 0.22s ease;
+}
+
+/* Hover lift & highlight */
+.age-btn:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 24px rgba(15, 23, 42, 0.09);
+  border-color: var(--navy);
+  background: #f8fafc;
+}
+
+.age-btn[href*="Girls"]:hover {
+  border-color: #f97316;
+}
+
+.age-btn:hover::after {
+  transform: translateX(4px);
+  color: var(--navy);
+}
+
+.age-btn[href*="Girls"]:hover::after {
+  color: #f97316;
+}

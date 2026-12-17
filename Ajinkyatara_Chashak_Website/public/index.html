@@ -7,16 +7,21 @@
 <link rel="icon" type="image/png" href="logo.png">
 </head>
 <body>
- <header class="topbar">
+  <header class="topbar">
   <div class="header-top-row">
-    <a class="brand" href="#"><img src="logo.png" alt="Logo" style="height: 36px; width: auto; border-radius: 6px;"><span><b>AJINKYATARA</b><small>CHASHAK · MALLAKHAMB</small></span></a>
+    <a class="brand" href="#">
+      <img src="ML.png" alt="Logo" style="height: 36px; width: auto; border-radius: 6px;">
+      <div class="brand-text">
+        <span class="brand-title">AJINKYATARA CHASHAK</span>
+        <span class="brand-subtitle">BY MALLAKHAMB LOVE</span>
+      </div>
+    </a>
 
     <div class="dev-credit-bar">
       Site Developed by<br>
-      - <a href="https://www.instagram.com/aryan.ambodkar_?jplx=emplcDRwYWp1cWlt" target="_blank" rel="noopener noreferrer">Aryan Ambodkar</a>
+      - <a href="https://instagram.com" target="_blank" rel="noopener">Aryan Ambodkar</a>
     </div>
   </div>
-
   <nav><a href="#overview">Overview</a><a href="#results">Results</a></nav>
 <button class="outline" id="loginOpen">Admin Login</button>
   <button class="outline hidden" id="logoutBtn">Log out</button>
@@ -37,45 +42,25 @@
   <section class="stats" id="overview">
     <div><span>REGISTERED TEAMS</span><b id="teamCount">0</b></div><div><span>ATHLETES</span><b id="athleteCount">0</b></div><div><span>SCORES ENTERED</span><b id="scoreCount">0</b></div><div><span>EVENTS</span><b>02</b></div>
   </section>
-
-  <section class="section" id="teams">
-    <div class="section-head"><div><span class="eyebrow">COMPETITION DIRECTORY</span><h2>Participating teams</h2></div><span class="section-note">01 / TEAMS</span></div>
-    <div id="teamsGrid" class="team-grid"><p class="muted">No teams registered yet.</p></div>
-  </section>
-
   <section class="section" id="athletes">
   <div class="player-search-box">
   <input type="text" id="playerSearchInput" placeholder="Search athlete by name, team, or event..." onkeyup="filterPlayers()">
 </div>
-
 <div class="age-group-buttons">
-  <button type="button" class="age-btn" onclick="openAgePopup('Under 6 Boys')">Under 6 Boys</button>
-  <button type="button" class="age-btn" onclick="openAgePopup('Under 6 Girls')">Under 6 Girls</button>
-  <button type="button" class="age-btn" onclick="openAgePopup('Under 8 Boys')">Under 8 Boys</button>
-  <button type="button" class="age-btn" onclick="openAgePopup('Under 8 Girls')">Under 8 Girls</button>
-  <button type="button" class="age-btn" onclick="openAgePopup('Under 10 Boys')">Under 10 Boys</button>
-  <button type="button" class="age-btn" onclick="openAgePopup('Under 10 Girls')">Under 10 Girls</button>
-  <button type="button" class="age-btn" onclick="openAgePopup('Under 12 Boys')">Under 12 Boys</button>
-  <button type="button" class="age-btn" onclick="openAgePopup('Under 12 Girls')">Under 12 Girls</button>
-  <button type="button" class="age-btn" onclick="openAgePopup('Under 14 Boys')">Under 14 Boys</button>
-  <button type="button" class="age-btn" onclick="openAgePopup('Under 14 Girls')">Under 14 Girls</button>
-  <button type="button" class="age-btn" onclick="openAgePopup('Under 18 Boys')">Under 18 Boys</button>
-  <button type="button" class="age-btn" onclick="openAgePopup('Under 16 Girls')">Under 16 Girls</button>
+  <a class="age-btn" href="category.html?group=Under%206%20Boys">Under 6 Boys</a>
+  <a class="age-btn" href="category.html?group=Under%206%20Girls">Under 6 Girls</a>
+  <a class="age-btn" href="category.html?group=Under%208%20Boys">Under 8 Boys</a>
+  <a class="age-btn" href="category.html?group=Under%208%20Girls">Under 8 Girls</a>
+  <a class="age-btn" href="category.html?group=Under%2010%20Boys">Under 10 Boys</a>
+  <a class="age-btn" href="category.html?group=Under%2010%20Girls">Under 10 Girls</a>
+  <a class="age-btn" href="category.html?group=Under%2012%20Boys">Under 12 Boys</a>
+  <a class="age-btn" href="category.html?group=Under%2012%20Girls">Under 12 Girls</a>
+  <a class="age-btn" href="category.html?group=Under%2014%20Boys">Under 14 Boys</a>
+  <a class="age-btn" href="category.html?group=Under%2014%20Girls">Under 14 Girls</a>
+  <a class="age-btn" href="category.html?group=Under%2018%20Boys">Under 18 Boys</a>
+  <a class="age-btn" href="category.html?group=Under%2016%20Girls">Under 16 Girls</a>
 </div>
-
-
-    <div class="section-head"><div><span class="eyebrow">THE COMPETITORS</span><h2>Registered athletes</h2></div><span class="section-note">02 / ATHLETES</span></div>
-    <div class="table-wrap"><table><thead><tr><th>ATHLETE</th><th>TEAM</th><th>AGE</th><th>EVENT</th><th></th></tr></thead><tbody id="athleteRows"><tr><td colspan="5" class="muted">No athletes registered yet.</td></tr></tbody></table></div>
-  </section>
-
-  <section class="section results-section" id="results">
-    <div class="section-head"><div><span class="eyebrow">THE SCOREBOARD</span><h2>Competition results</h2></div><span class="live-tag"><i></i> UPDATED LIVE</span></div>
-    <div class="results-grid">
-      <div class="panel"><div class="panel-title"><h3>Individual rankings</h3><span>BY TOTAL SCORE</span></div><div id="individualResults" class="ranking-list"><p class="muted">Scores will appear here.</p></div></div>
-      <div class="panel"><div class="panel-title"><h3>Team championship</h3><span>COMBINED TOTAL</span></div><div id="teamResults" class="ranking-list"><p class="muted">Team totals will appear here.</p></div></div>
-    </div>
-  </section>
-
+</section>
   <section class="section admin-section hidden" id="adminPanel">
     <div class="section-head"><div><span class="eyebrow">CONTROL CENTRE</span><h2>Competition management</h2></div><span class="admin-badge" id="roleBadge">ADMIN</span></div>
     <div class="management-grid"><form class="panel form-panel" id="teamForm"><h3>Register a team</h3><label>Team name<input name="name" required placeholder="e.g. Mumbai District"></label><label>Coach name<input name="coach" placeholder="Coach / manager"></label><button class="primary" type="submit">Add team</button></form>
