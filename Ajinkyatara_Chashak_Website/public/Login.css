@@ -1,0 +1,45 @@
+
+:root{--navy:#101d36;--blue:#2457a6;--ink:#182238;--muted:#7d8798;--line:#e6eaf0;--paper:#f7f8fa}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--navy);color:var(--ink);font-family:Inter,Arial,sans-serif}
+
+/* Header (same as main page) */
+.topbar{height:78px;background:#fff;display:flex;align-items:center;justify-content:space-between;padding:0 6.5%;border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none}
+.brand img{height:36px;width:auto;border-radius:6px}
+.brand-text{display:flex;flex-direction:column;justify-content:center;line-height:1.25}
+.brand-title{font-weight:700;font-size:13px;letter-spacing:.14em;color:var(--ink)}
+.brand-subtitle{font-weight:500;font-size:10px;letter-spacing:.16em;color:var(--muted);margin-top:2px}
+.outline{border:1px solid #cdd5e1;background:#fff;padding:11px 15px;color:var(--navy);font-size:11px;text-decoration:none;cursor:pointer}
+
+/* Navy stage */
+.stage{min-height:calc(100vh - 78px);display:grid;grid-template-columns:1.1fr .9fr;gap:60px;align-items:center;padding:60px 10%;color:#fff}
+.stage-logo{width:120px;height:auto;border-radius:18px;box-shadow:0 12px 30px rgba(0,0,0,.35);margin-bottom:28px}
+.eyebrow{display:block;font-size:9px;letter-spacing:.2em;color:#6f94d1;font-weight:700}
+.copy h1{font:bold clamp(44px,6vw,78px)/.94 Georgia,serif;letter-spacing:-.045em;margin:22px 0}
+.copy h1 em{color:#8eb4f1;font-style:normal}
+.copy p{max-width:400px;color:#c0cad9;font-size:14px;line-height:1.8;margin:0}
+
+/* Login card (same as main page login popup) */
+.card{background:#fff;color:var(--ink);width:min(420px,100%);padding:32px;justify-self:center}
+.badge{font-size:9px;color:#315fa9;letter-spacing:.15em;font-weight:700}
+.card h2{font:34px Georgia,serif;margin:12px 0 22px;color:var(--navy)}
+.card form{display:grid;gap:15px}
+label{display:flex;flex-direction:column;gap:7px;font-size:11px;color:#697589}
+.pw{position:relative;display:flex;align-items:center}
+input{width:100%;padding:11px;border:1px solid #dce2eb;background:#fff;font:13px Arial;color:var(--ink);outline-color:#8eb4f1}
+.pw input{padding-right:58px}
+.pw button{position:absolute;right:8px;background:none;border:0;cursor:pointer;font-size:11px;font-weight:700;color:#315fa9;padding:4px}
+.error{font-size:11px;color:#b44d4d;margin:0;min-height:1.4em}
+.primary{display:inline-flex;align-items:center;justify-content:center;width:100%;background:#315fa9;color:#fff;border:0;padding:14px 19px;font-size:11px;font-weight:700;cursor:pointer}
+.primary:disabled{opacity:.6;cursor:wait}
+.primary:focus-visible,.outline:focus-visible,.pw button:focus-visible{outline:3px solid #8eb4f1;outline-offset:2px}
+
+@media(max-width:800px){
+  .topbar{padding:0 4%;height:68px}
+  .brand-title{font-size:11px}
+  .brand-subtitle{font-size:8px}
+  .stage{grid-template-columns:1fr;gap:36px;padding:40px 7%;min-height:calc(100vh - 68px)}
+  .stage-logo{width:90px;margin-bottom:20px}
+  .copy h1{font-size:46px}
+}

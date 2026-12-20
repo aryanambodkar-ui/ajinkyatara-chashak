@@ -1,3 +1,5 @@
+require("dotenv").config();
+
 const express = require("express");
 const session = require("express-session");
 const fs = require("fs");
@@ -7,13 +9,25 @@ const app = express();
 const PORT = process.env.PORT || 3001;
 const DATA_FILE = path.join(__dirname, "data.json");
 
+if (!process.env.ADMIN_PASSWORD || !process.env.SESSION_SECRET) {
+  console.error("Missing ADMIN_PASSWORD or SESSION_SECRET in .env file.");
+  process.exit(1);
+}
+
 app.use(express.json({ limit: "1mb" }));
+
 app.use(session({
-  secret: process.env.SESSION_SECRET || "development-only-change-this-secret",
+  secret: process.env.SESSION_SECRET,
   resave: false,
   saveUninitialized: false,
-  cookie: { httpOnly: true, sameSite: "lax", secure: false, maxAge: 8 * 60 * 60 * 1000 }
+  cookie: {
+    httpOnly: true,
+    sameSite: "lax",
+    secure: false,
+    maxAge: 8 * 60 * 60 * 1000
+  }
 }));
+
 app.use(express.static(path.join(__dirname, "public")));
 
 const initialData = { teams: [], athletes: [], scores: [] };
@@ -38,7 +52,7 @@ function id() { return `${Date.now()}-${Math.random().toString(36).slice(2, 8)}`
 app.post("/api/login", (req, res) => {
   const role = clean(req.body.role);
   const password = String(req.body.password || "");
-  const admin = process.env.ADMIN_PASSWORD || "admin123";
+  const admin = process.env.ADMIN_PASSWORD;
     if (role === "admin" && password === admin) {
     req.session.user = { role };
     return res.json({ user: req.session.user });

@@ -35,7 +35,7 @@ function updateAuthUI(){
 }
 window.deleteTeam=async id=>{if(!confirm("Remove this team?"))return;try{await api("/api/teams/"+id,{method:"DELETE"});toast("Team removed.");await refresh();}catch(e){toast(e.message)}};
 window.deleteAthlete=async id=>{if(!confirm("Remove this athlete and their score?"))return;try{await api("/api/athletes/"+id,{method:"DELETE"});toast("Athlete removed.");await refresh();}catch(e){toast(e.message)}};
-$("#loginOpen").onclick=()=>$("#loginModal").classList.remove("hidden");
+$("#loginOpen").onclick=()=>{ window.location.href = "/Login.html"; };
 $("#loginClose").onclick=()=>$("#loginModal").classList.add("hidden");
 $("#loginModal").onclick=e=>{if(e.target.id==="loginModal")$("#loginModal").classList.add("hidden")};
 $("#loginForm").onsubmit=async e=>{e.preventDefault();const f=new FormData(e.target);try{const r=await api("/api/login",{method:"POST",body:JSON.stringify({role:f.get("role"),password:f.get("password")})});currentUser=r.user;$("#loginModal").classList.add("hidden");$("#loginError").textContent="";e.target.reset();updateAuthUI();await refresh();toast("Signed in successfully.");}catch(err){$("#loginError").textContent=err.message;}};
