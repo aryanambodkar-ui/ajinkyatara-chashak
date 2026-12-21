@@ -1,7 +1,7 @@
 const $ = s => document.querySelector(s);
-let currentUser = null;
-let teams = [], athletes = [], scores = [];
+let teams = [], athletes = [], scores = [], teamScores = [], currentUser = null;
 const toast = msg => { const el=$("#toast"); el.textContent=msg; el.classList.add("show"); setTimeout(()=>el.classList.remove("show"),2600); };
+
 async function api(url, options={}) {
   const res = await fetch(url, { headers: { "Content-Type":"application/json", ...(options.headers||{}) }, ...options });
   const body = await res.json().catch(()=>({}));
@@ -9,10 +9,16 @@ async function api(url, options={}) {
   return body;
 }
 function escapeHtml(v){return String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
-async function refresh(){
-  [teams,athletes,scores] = await Promise.all([api("/api/teams"),api("/api/athletes"),api("/api/scores")]);
+async function refresh() {
+  [teams, athletes, scores, teamScores] = await Promise.all([
+    api("/api/teams"),
+    api("/api/athletes"),
+    api("/api/scores"),
+    api("/api/team-scores")
+  ]);
   render();
 }
+
 function render() {
   const params = new URLSearchParams(window.location.search);
 const selectedAge = (params.get("group") || params.get("age") || params.get("category") || "").trim().toLowerCase();
@@ -35,6 +41,10 @@ const selectedAge = (params.get("group") || params.get("age") || params.get("cat
 
   if ($("#teamSelect")) {
     $("#teamSelect").innerHTML = '<option value="">Select team</option>' +
+      teams.map(t => `<option value="${t.id}">${escapeHtml(t.name)}</option>`).join("");
+  }
+  if ($("#teamScoreSelect")) {
+    $("#teamScoreSelect").innerHTML = '<option value="">Select team</option>' +
       teams.map(t => `<option value="${t.id}">${escapeHtml(t.name)}</option>`).join("");
   }
 
@@ -61,8 +71,38 @@ const selectedAge = (params.get("group") || params.get("age") || params.get("cat
         ? data.teams.map((t, i) => `<div class="rank-row"><span class="rank">#${i + 1}</span> <b>${escapeHtml(t.name)}</b> — ${t.score ?? 0}</div>`).join("")
         : "<p>No team scores yet.</p>";
     }
-  });
+    });
+   renderAdminAthletes();
+  renderAdminTeamScores();
 }
+
+
+function renderAdminTeamScores() {
+  const tbody = $("#adminTeamScoreRows");
+  if (!tbody) return;
+  const ageFilter = ($("#teamScoreFilterAge")?.value || "").toLowerCase();
+  const filtered = teamScores.filter(ts => !ageFilter || (ts.age || "").toLowerCase() === ageFilter);
+
+  tbody.innerHTML = filtered.length
+    ? filtered.map(ts => {
+        const names = (ts.topPlayers || [])
+          .map(p => `${escapeHtml(p.name)} (${Number(p.score).toFixed(2)})`)
+          .join(", ");
+        return `
+          <tr>
+            <td><strong>${escapeHtml(ts.teamName)}</strong><br><small style="color:#64748b;">Top ${ts.topPlayers?.length || 0}: ${names}</small></td>
+            <td>${escapeHtml(ts.age)}</td>
+            <td><strong>${Number(ts.total).toFixed(2)}</strong></td>
+          </tr>
+        `;
+      }).join("")
+    : `<tr><td colspan="3" style="color: #64748b;">No scored athletes in this age group yet.</td></tr>`;
+}
+
+if ($("#teamScoreFilterAge")) {
+  $("#teamScoreFilterAge").onchange = renderAdminTeamScores;
+}
+
 function renderAdminAthletes() {
   if (!$("#athleteRows")) return;
 
@@ -134,6 +174,27 @@ $("#scoreForm").onsubmit = async e => {
     toast(err.message);
   }
 };
+if ($("#teamScoreForm")) {
+  $("#teamScoreForm").onsubmit = async e => {
+    e.preventDefault();
+    const f = new FormData(e.target);
+    try {
+      await api("/api/team-scores", {
+        method: "POST",
+        body: JSON.stringify({
+          teamId: f.get("teamId"),
+          age: f.get("age"),
+          score: f.get("score")
+        })
+      });
+      e.target.reset();
+      toast("Team championship score saved.");
+    } catch (err) {
+      toast(err.message);
+    }
+  };
+}
+
 
 (async () => {
   try {

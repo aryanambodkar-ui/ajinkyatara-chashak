@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Login | Ajinkyatara Chashak</title>
+  <link rel="icon" type="image/png" href="logo.png">
+  <link rel="stylesheet" href="Login.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="/">
+      <img src="ML.png" alt="Mallakhamb Love logo">
+      <div class="brand-text">
+        <span class="brand-title">AJINKYATARA CHASHAK</span>
+        <span class="brand-subtitle">BY MALLAKHAMB LOVE</span>
+      </div>
+    </a>
+    <a class="outline" href="/">Back to results</a>
+  </header>
+
+  <main class="stage">
+    <section class="copy">
+      <img src="logo.png" alt="Ajinkyatara Chashak logo" class="stage-logo">
+      <span class="eyebrow">THE SPIRIT OF STRENGTH · BALANCE · DISCIPLINE</span>
+      <h1>AJINKYATARA<br><em>CHASHAK</em></h1>
+      <p>Sign in to register teams and athletes, and to enter or update scores.</p>
+    </section>
+
+    <section class="card">
+      <span class="badge">RESTRICTED ACCESS</span>
+      <h2>Admin Login</h2>
+      <form id="loginPageForm" novalidate>
+        <input type="hidden" name="role" value="admin">
+        <label for="password">Admin Password
+          <div class="pw">
+            <input type="password" id="password" name="password" autocomplete="current-password" placeholder="Enter admin password" required>
+            <button type="button" id="togglePw" aria-label="Show password">Show</button>
+          </div>
+        </label>
+        <p class="error" id="loginMsg" role="alert" aria-live="polite"></p>
+        <button class="primary" type="submit" id="submitBtn">Log in</button>
+      </form>
+    </section>
+  </main>
+
+  <script src="Login.js"></script>
+</body>
+</html>

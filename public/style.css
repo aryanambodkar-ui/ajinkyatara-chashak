@@ -400,11 +400,11 @@ img {
   color: #f97316;
 }
 .hero-logo {
-  width: 85%;
-  max-width: 340px;
+  width: 112% !important;        /* Stretches past the 7% side padding */
+  max-width: 650px !important;   /* Makes it much larger on desktop too */
+  margin: 1.5rem -6% 0 !important; /* Centers it cleanly edge-to-edge */
   height: auto;
   display: block;
-  margin: 1.5rem auto 0;
   background: transparent !important;
   box-shadow: none !important;
   border: none !important;
@@ -412,9 +412,87 @@ img {
   mix-blend-mode: lighten;
 }
 
-.players-result-title {
-  font-size: 1.5rem;
-  font-weight: 700;
-  color: #0f172a;
-  margin-bottom: 1.25rem;
+.hero h1 {
+  font-size: clamp(56px, 11vw, 110px) !important;
+  line-height: 0.98 !important;
+}
+.topbar nav {
+  display: none !important;
+}
+@media (max-width: 800px) {
+  .hero {
+    padding-top: 28px !important;
+    padding-bottom: 24px !important;
+    min-height: auto !important;
+  }
+  .hero h1 {
+    font-size: 46px !important;
+    margin: 10px 0 !important;
+  }
+  .hero p {
+    font-size: 13px !important;
+    line-height: 1.5 !important;
+    margin-bottom: 16px !important;
+  }
+  .primary {
+    padding: 11px 16px !important;
+  }
+  .hero-art {
+    min-height: auto !important;
+    margin-top: 10px !important;
+  }
+  .hero-logo {
+    margin-top: 0.5rem !important;
+  }
+}
+ /* Footer Layout & Admin Login Button */
+footer.site-footer {
+  display: flex !important;
+  justify-content: space-between !important;
+  align-items: center !important;
+  flex-wrap: wrap !important;
+  gap: 16px !important;
+}
+
+.footer-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+footer .footer-btn,
+footer .outline {
+  text-decoration: none !important;
+  color: #ffffff !important;
+  background-color: transparent !important;
+  border: 1px solid rgba(255, 255, 255, 0.45) !important;
+  padding: 8px 18px !important;
+  border-radius: 6px !important;
+  transition: background-color 0.2s ease, color 0.2s ease !important;
+}
+
+footer .footer-btn:hover,
+footer .outline:hover {
+  background-color: #ffffff !important;
+  color: #0b172a !important;
+}
+
+/* Center cleanly on mobile screens */
+@media (max-width: 600px) {
+  footer.site-footer {
+    flex-direction: column !important;
+    align-items: center !important;
+    text-align: center !important;
+  }
+
+  .footer-actions {
+    justify-content: center !important;
+    width: 100%;
+  }
+}
+.age-btn:hover,
+.age-btn:focus,
+.age-btn:active {
+  color: #0b172a !important;
+  background-color: #f8fafc !important;
 }

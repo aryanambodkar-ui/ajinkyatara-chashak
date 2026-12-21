@@ -16,7 +16,7 @@ app.use(session({
 }));
 app.use(express.static(path.join(__dirname, "public")));
 
-const initialData = { teams: [], athletes: [], scores: [] };
+const initialData = { teams: [], athletes: [], scores: [], teamScores: [] };
 function readData() {
   try { return JSON.parse(fs.readFileSync(DATA_FILE, "utf8")); }
   catch { writeData(initialData); return structuredClone(initialData); }
@@ -116,6 +116,56 @@ app.post("/api/scores", requireRole("admin", "judge"), (req, res) => {
   writeData(data);
   res.json(score);
 });
+app.get("/api/team-scores", (req, res) => {
+  const data = readData();
+  const groupQuery = clean(req.query.group).toLowerCase();
+
+  const scoredAthletes = data.athletes
+    .map(a => {
+      const scoreObj = data.scores.find(s => s.athleteId === a.id);
+      const teamObj = data.teams.find(t => t.id === a.teamId);
+      return {
+        name: a.name,
+        teamId: a.teamId,
+        teamName: teamObj?.name || "Unknown",
+        age: (a.age || "").trim(),
+        score: scoreObj && scoreObj.total !== null ? Number(scoreObj.total) : null
+      };
+    })
+    .filter(a => a.score !== null && (!groupQuery || a.age.toLowerCase() === groupQuery));
+
+  // Group strictly by (Team ID + Age Group) so each team is calculated separately
+  const grouped = new Map();
+  for (const item of scoredAthletes) {
+    const key = `${item.teamId}__${item.age.toLowerCase()}`;
+    if (!grouped.has(key)) {
+      grouped.set(key, {
+        teamId: item.teamId,
+        teamName: item.teamName,
+        age: item.age,
+        players: []
+      });
+    }
+    grouped.get(key).players.push({ name: item.name, score: item.score });
+  }
+
+  // Sort each team's players highest-to-lowest and sum ONLY the top 3
+  const results = Array.from(grouped.values()).map(entry => {
+    const top3 = entry.players.sort((a, b) => b.score - a.score).slice(0, 3);
+    const total = top3.reduce((sum, p) => sum + p.score, 0);
+    return {
+      teamId: entry.teamId,
+      teamName: entry.teamName,
+      age: entry.age,
+      topPlayers: top3,
+      total: Number(total.toFixed(2))
+    };
+  });
+
+  results.sort((a, b) => b.total - a.total);
+  res.json(results);
+});
+
 
 app.get("/api/standings", (req, res) => {
   const data = readData();

@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Team Championship | Ajinkyatara Chashak</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="icon" type="image/png" href="Logo.png">
+  <style>
+    html, body {
+      height: 100%;
+      margin: 0;
+    }
+    body {
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+    }
+    main {
+      flex: 1 0 auto;
+    }
+    footer.site-footer {
+      margin-top: auto;
+    }
+    .filter-controls {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+    .filter-controls input,
+    .filter-controls select {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid var(--line, #cbd5e1);
+      border-radius: 8px;
+      font-size: 14px;
+      background: #ffffff;
+      color: #0b172a;
+      box-sizing: border-box;
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="header-top-row">
+      <a class="brand" href="index.html">
+        <img src="ML.png" alt="Logo" style="height: 36px; width: auto; border-radius: 6px;">
+        <div class="brand-text">
+          <span class="brand-title">AJINKYATARA CHASHAK</span>
+          <span class="brand-subtitle">BY MALLAKHAMB LOVE</span>
+        </div>
+      </a>
+    </div>
+  </header>
+
+  <main>
+    <section class="section" style="padding-top: 24px;">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow">TEAM CHAMPIONSHIP</span>
+          <h2 id="groupTitle">Loading Category...</h2>
+        </div>
+        <a class="outline" href="index.html#team-championship" style="text-decoration: none;">&larr; Back</a>
+      </div>
+
+      <!-- Team Filter Dropdown & Team Search -->
+      <div class="filter-controls">
+        <select id="teamFilterSelect">
+          <option value="">All Teams</option>
+        </select>
+        <input type="search" id="teamSearchInput" placeholder="Search team name...">
+      </div>
+
+      <div class="panel" style="padding: 12px;">
+        <table style="width: 100%; min-width: 0 !important; border-collapse: collapse; text-align: left; table-layout: fixed;">
+          <thead>
+            <tr>
+              <th style="width: 20%; padding: 10px 6px;">Rank</th>
+              <th style="width: 52%; padding: 10px 6px;">Team Name</th>
+              <th style="width: 28%; padding: 10px 6px; text-align: right;">Points</th>
+            </tr>
+          </thead>
+          <tbody id="teamResultRows">
+            <tr>
+              <td colspan="3" style="padding: 16px 6px; color: #64748b; text-align: center;">
+                Loading team results...
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="brand">
+      <span class="brand-mark">AC</span>
+      <span><b>AJINKYATARA CHASHAK</b><small>MALLAKHAMB CHAMPIONSHIP</small></span>
+    </div>
+  </footer>
+
+  <script>
+    const params = new URLSearchParams(window.location.search);
+    const group = (params.get('group') || 'Team Championship').trim();
+    document.getElementById('groupTitle').textContent = group;
+
+    let allTeamResults = [];
+
+    function escapeHtml(v) {
+      return String(v ?? '').replace(/[&<>"']/g, c => ({
+        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+      }[c]));
+    }
+
+    function getRankBadge(rank) {
+      if (rank === 1) return '<span style="font-size: 1.25rem;" title="Gold">🥇</span>';
+      if (rank === 2) return '<span style="font-size: 1.25rem;" title="Silver">🥈</span>';
+      if (rank === 3) return '<span style="font-size: 1.25rem;" title="Bronze">🥉</span>';
+      return `<span style="font-weight: 700;">#${rank}</span>`;
+    }
+
+    function renderTeamTable() {
+      const tbody = document.getElementById('teamResultRows');
+      const selectedTeam = (document.getElementById('teamFilterSelect')?.value || '').trim().toLowerCase();
+      const teamQuery = (document.getElementById('teamSearchInput')?.value || '').trim().toLowerCase();
+
+      const filtered = allTeamResults.filter(item => {
+        const matchesDropdown = !selectedTeam || (item.teamName || '').toLowerCase() === selectedTeam;
+        const matchesSearch = !teamQuery || (item.teamName || '').toLowerCase().includes(teamQuery);
+        return matchesDropdown && matchesSearch;
+      });
+
+      if (!filtered.length) {
+        tbody.innerHTML = `
+          <tr>
+            <td colspan="3" style="padding: 16px 6px; color: #64748b; text-align: center;">
+              ${allTeamResults.length ? 'No matching team found.' : 'No team championship results entered for this age group yet.'}
+            </td>
+          </tr>`;
+        return;
+      }
+
+      tbody.innerHTML = filtered.map(item => `
+        <tr>
+          <td style="padding: 12px 6px;">${getRankBadge(item.overallRank)}</td>
+          <td style="padding: 12px 6px; font-weight: 700; word-break: break-word;">${escapeHtml(item.teamName)}</td>
+          <td style="padding: 12px 6px; text-align: right; font-weight: 700;">${Number(item.total).toFixed(2)}</td>
+        </tr>
+      `).join('');
+    }
+
+    async function loadTeamResults() {
+      const tbody = document.getElementById('teamResultRows');
+      try {
+        const res = await fetch('/api/team-scores');
+        const allScores = await res.json();
+
+        const sorted = allScores
+          .filter(item => (item.age || '').trim().toLowerCase() === group.toLowerCase())
+          .sort((a, b) => Number(b.total) - Number(a.total));
+
+        // Preserve overall rank before filtering
+        allTeamResults = sorted.map((item, idx) => ({
+          ...item,
+          overallRank: idx + 1
+        }));
+
+        // Populate Team dropdown
+        const uniqueTeams = [...new Set(allTeamResults.map(t => t.teamName))].sort();
+        const teamSelect = document.getElementById('teamFilterSelect');
+        if (teamSelect) {
+          teamSelect.innerHTML = '<option value="">All Teams</option>' +
+            uniqueTeams.map(t => `<option value="${escapeHtml(t)}">${escapeHtml(t)}</option>`).join('');
+        }
+
+        renderTeamTable();
+      } catch (err) {
+        tbody.innerHTML = `
+          <tr>
+            <td colspan="3" style="padding: 16px 6px; color: #dc2626; text-align: center;">
+              Unable to load team results right now.
+            </td>
+          </tr>`;
+      }
+    }
+
+    document.getElementById('teamFilterSelect').addEventListener('change', renderTeamTable);
+    document.getElementById('teamSearchInput').addEventListener('input', renderTeamTable);
+
+    loadTeamResults();
+  </script>
+</body>
+</html>

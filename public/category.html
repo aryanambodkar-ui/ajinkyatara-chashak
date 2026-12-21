@@ -5,24 +5,59 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Category Standings | Ajinkyatara Chashak</title>
   <link rel="stylesheet" href="style.css">
-  <link rel="icon" type="image/png" href="logo.png">
+  <link rel="icon" type="image/png" href="Logo.png">
+  <style>
+    html, body {
+      height: 100%;
+      margin: 0;
+    }
+    body {
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+    }
+    main {
+      flex: 1 0 auto;
+    }
+    footer.site-footer {
+      margin-top: auto;
+    }
+    .filter-controls {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+    .filter-controls input,
+    .filter-controls select {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid var(--line, #cbd5e1);
+      border-radius: 8px;
+      font-size: 15px;
+      background: #ffffff;
+      color: #0b172a;
+      box-sizing: border-box;
+    }
+  </style>
 </head>
 <body>
   <header class="topbar">
     <div class="header-top-row">
       <a class="brand" href="index.html">
-        <img src="logo.png" alt="Logo" style="height: 36px; width: auto; border-radius: 6px;">
+        <img src="Logo.png" alt="Logo" style="height: 36px; width: auto; border-radius: 6px;">
         <div class="brand-text">
           <span class="brand-title">AJINKYATARA CHASHAK</span>
           <span class="brand-subtitle">BY MALLAKHAMB LOVE</span>
         </div>
       </a>
-      <a class="outline" href="index.html" style="text-decoration: none; padding: 8px 14px;">← Back</a>
+      <a class="outline" href="index.html" style="text-decoration: none; padding: 8px 14px;">&larr; Back</a>
     </div>
   </header>
 
   <main>
-    <section class="section">
+      <section class="section" style="padding-top: 20px;">
+
       <div class="section-head">
         <div>
           <span class="eyebrow">CATEGORY STANDINGS</span>
@@ -30,14 +65,22 @@
         </div>
       </div>
 
+      <!-- Player Search + Team Filter Dropdown & Team Search -->
+      <div class="filter-controls">
+        <input type="search" id="playerSearchInput" placeholder="Search player name...">
+        <select id="teamFilterSelect">
+          <option value="">All Teams</option>
+        </select>
+      </div>
+
       <div class="table-wrap" style="background: #fff; border: 1px solid var(--line); border-radius: 12px; overflow-x: auto;">
-        <table style="width: 100%; border-collapse: collapse; text-align: left;">
+        <table style="width: 100%; min-width: 520px; border-collapse: collapse; text-align: left;">
           <thead>
             <tr style="border-bottom: 1px solid var(--line); background: #f8fafc; font-size: 12px; color: var(--muted);">
-              <th style="padding: 14px 16px;">STANDING</th>
-              <th style="padding: 14px 16px;">PLAYER NAME</th>
-              <th style="padding: 14px 16px;">TEAM</th>
-              <th style="padding: 14px 16px; text-align: right;">POINTS</th>
+              <th style="padding: 14px 16px; white-space: nowrap;">STANDING</th>
+              <th style="padding: 14px 16px; white-space: nowrap;">PLAYER NAME</th>
+              <th style="padding: 14px 16px; white-space: nowrap;">TEAM</th>
+              <th style="padding: 14px 16px; text-align: right; white-space: nowrap;">POINTS</th>
             </tr>
           </thead>
           <tbody id="standingsBody">
@@ -50,17 +93,61 @@
     </section>
   </main>
 
+  <footer class="site-footer">
+    <div class="brand">
+      <span class="brand-mark">AC</span>
+      <span><b>AJINKYATARA CHASHAK</b><small>MALLAKHAMB CHAMPIONSHIP</small></span>
+    </div>
+  </footer>
+
   <script>
+    let allCategoryStandings = [];
+
     function escapeHtml(v) {
-      return String(v ?? "").replace(/[&<>"]/g, c => ({
-        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;"
+      return String(v ?? "").replace(/[&<>"']/g, c => ({
+        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
       }[c]));
+    }
+
+    function renderStandingsTable() {
+      const tbody = document.getElementById('standingsBody');
+      const playerQuery = (document.getElementById('playerSearchInput')?.value || '').trim().toLowerCase();
+      const selectedTeam = (document.getElementById('teamFilterSelect')?.value || '').trim().toLowerCase();
+      const teamQuery = (document.getElementById('teamSearchInput')?.value || '').trim().toLowerCase();
+
+      const filtered = allCategoryStandings.filter(player => {
+        const matchesPlayer = !playerQuery || (player.name || '').toLowerCase().includes(playerQuery);
+        const matchesDropdown = !selectedTeam || (player.team || '').toLowerCase() === selectedTeam;
+        const matchesTeamSearch = !teamQuery || (player.team || '').toLowerCase().includes(teamQuery);
+        return matchesPlayer && matchesDropdown && matchesTeamSearch;
+      });
+
+      if (!filtered.length) {
+        tbody.innerHTML = `<tr><td colspan="4" style="padding: 24px; text-align: center; color: var(--muted);">No matching players or teams found.</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = filtered.map(player => {
+        let rankBadge = `#${player.overallRank}`;
+        if (player.overallRank === 1) rankBadge = `<span style="font-size: 20px;" title="Gold">🥇</span>`;
+        else if (player.overallRank === 2) rankBadge = `<span style="font-size: 20px;" title="Silver">🥈</span>`;
+        else if (player.overallRank === 3) rankBadge = `<span style="font-size: 20px;" title="Bronze">🥉</span>`;
+
+        return `
+          <tr style="border-bottom: 1px solid var(--line);">
+            <td style="padding: 14px 16px; font-weight: 700; color: var(--navy); white-space: nowrap;">${rankBadge}</td>
+            <td style="padding: 14px 16px; font-weight: 600; white-space: nowrap;">${escapeHtml(player.name)}</td>
+            <td style="padding: 14px 16px; color: var(--muted); white-space: nowrap;">${escapeHtml(player.team)}</td>
+            <td style="padding: 14px 16px; text-align: right; font-weight: 700; white-space: nowrap;">${player.points.toFixed(2)}</td>
+          </tr>
+        `;
+      }).join('');
     }
 
     async function loadCategoryStandings() {
       const params = new URLSearchParams(window.location.search);
       const groupName = params.get('group') || '';
-      
+
       document.getElementById('categoryTitle').textContent = groupName || 'Category Standings';
       document.title = `${groupName} Standings | Ajinkyatara Chashak`;
 
@@ -73,13 +160,11 @@
           fetch('/api/scores').then(r => r.json())
         ]);
 
-        // Map teamId to team name
         const teamMap = {};
         teams.forEach(t => { teamMap[t.id] = t.name; });
 
-        // Filter athletes belonging to this age group
         const filteredAthletes = athletes.filter(a => {
-        const cat = (a.age || a.ageGroup || a.category || '').trim().toLowerCase();
+          const cat = (a.age || a.ageGroup || a.category || '').trim().toLowerCase();
           return cat === groupName.trim().toLowerCase();
         });
 
@@ -88,10 +173,9 @@
           return;
         }
 
-        // Calculate total points per athlete
         const standings = filteredAthletes.map(athlete => {
           const athleteScores = scores.filter(s => String(s.athleteId) === String(athlete.id));
-        const totalPoints = athleteScores.reduce((sum, s) => sum + (Number(s.points ?? s.score ?? s.total ?? 0)), 0);
+          const totalPoints = athleteScores.reduce((sum, s) => sum + (Number(s.points ?? s.score ?? s.total ?? 0)), 0);
           return {
             name: athlete.name,
             team: teamMap[athlete.teamId] || athlete.team || 'Independent',
@@ -99,32 +183,28 @@
           };
         });
 
-        // Sort highest points first
         standings.sort((a, b) => b.points - a.points);
 
-        // Render table rows
-                tbody.innerHTML = standings.map((player, index) => {
-          const rank = index + 1;
-          let rankBadge = `${rank}`;
-          if (rank === 1) rankBadge = `<span style="font-size: 20px;" title="Gold">🥇</span> `;
-          else if (rank === 2) rankBadge = `<span style="font-size: 20px;" title="Silver">🥈</span> `;
-          else if (rank === 3) rankBadge = `<span style="font-size: 20px;" title="Bronze">🥉</span> `;
+        allCategoryStandings = standings.map((p, idx) => ({
+          ...p,
+          overallRank: idx + 1
+        }));
 
-          return `
-            <tr style="border-bottom: 1px solid var(--line);">
-              <td style="padding: 14px 16px; font-weight: 700; color: var(--navy);">${rankBadge}</td>
-              <td style="padding: 14px 16px; font-weight: 600;">${escapeHtml(player.name)}</td>
-              <td style="padding: 14px 16px; color: var(--muted);">${escapeHtml(player.team)}</td>
-              <td style="padding: 14px 16px; text-align: right; font-weight: 700;">${player.points.toFixed(2)}</td>
-            </tr>
-          `;
-        }).join('');
+        const uniqueTeams = [...new Set(allCategoryStandings.map(p => p.team))].sort();
+        const teamSelect = document.getElementById('teamFilterSelect');
+        if (teamSelect) {
+          teamSelect.innerHTML = '<option value="">All Teams</option>' +
+            uniqueTeams.map(t => `<option value="${escapeHtml(t)}">${escapeHtml(t)}</option>`).join('');
+        }
 
-
+        renderStandingsTable();
       } catch (err) {
         tbody.innerHTML = `<tr><td colspan="4" style="padding: 20px; text-align: center; color: #dc2626;">Error loading standings.</td></tr>`;
       }
     }
+
+    document.getElementById('playerSearchInput').addEventListener('input', renderStandingsTable);
+    document.getElementById('teamFilterSelect').addEventListener('change', renderStandingsTable);
 
     loadCategoryStandings();
   </script>
