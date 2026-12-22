@@ -195,23 +195,6 @@
     <button class="outline hidden" id="logoutBtn" style="color: #ffffff; border-color: rgba(255,255,255,0.4);">Log out</button>
   </div>
 </footer>
-<div class="modal hidden" id="loginModal">
-  <div class="modal-card">
-    <button class="close" id="loginClose">&times;</button>
-    <span class="eyebrow">RESTRICTED ACCESS</span>
-    <h3>Admin Login</h3>
-    <form id="loginForm">
-      <input type="hidden" name="role" value="admin">
-      <label>Admin Password
-        <div style="position: relative; display: flex; align-items: center;">
-          <input type="password" id="adminPasswordInput" name="password" required placeholder="Enter admin password" style="width: 100%; padding-right: 38px;">
-          <button type="button" id="togglePasswordBtn" aria-label="Show password" style="position: absolute; right: 8px; background: none; border: none; cursor: pointer; font-size: 16px; padding: 4px;">👁️</button>
-        </div>
-      </label>
-      <button class="primary" type="submit">Log in</button>
-    </form>
-  </div>
-</div>
 
 <div class="toast" id="toast"></div>
 <script src="app.js"></script>

@@ -145,10 +145,6 @@ function updateAuthUI(){
 }
 window.deleteTeam=async id=>{if(!confirm("Remove this team?"))return;try{await api("/api/teams/"+id,{method:"DELETE"});toast("Team removed.");await refresh();}catch(e){toast(e.message)}};
 window.deleteAthlete=async id=>{if(!confirm("Remove this athlete and their score?"))return;try{await api("/api/athletes/"+id,{method:"DELETE"});toast("Athlete removed.");await refresh();}catch(e){toast(e.message)}};
-$("#loginOpen").onclick=()=>$("#loginModal").classList.remove("hidden");
-$("#loginClose").onclick=()=>$("#loginModal").classList.add("hidden");
-$("#loginModal").onclick=e=>{if(e.target.id==="loginModal")$("#loginModal").classList.add("hidden")};
-$("#loginForm").onsubmit=async e=>{e.preventDefault();const f=new FormData(e.target);try{const r=await api("/api/login",{method:"POST",body:JSON.stringify({role:f.get("role"),password:f.get("password")})});currentUser=r.user;$("#loginModal").classList.add("hidden");$("#loginError").textContent="";e.target.reset();updateAuthUI();await refresh();toast("Signed in successfully.");}catch(err){$("#loginError").textContent=err.message;}};
 $("#logoutBtn").onclick=async()=>{await api("/api/logout",{method:"POST"});currentUser=null;updateAuthUI();await refresh();toast("Logged out.");};
 $("#teamForm").onsubmit=async e=>{e.preventDefault();const f=new FormData(e.target);try{await api("/api/teams",{method:"POST",body:JSON.stringify({name:f.get("name"),coach:f.get("coach")})});e.target.reset();await refresh();toast("Team registered.");}catch(err){toast(err.message)}};
 $("#athleteForm").onsubmit=async e=>{e.preventDefault();const f=new FormData(e.target);try{await api("/api/athletes",{method:"POST",body:JSON.stringify({name:f.get("name"),age:f.get("age"),category:f.get("category"),teamId:f.get("teamId")})});e.target.reset();await refresh();toast("Athlete registered.");}catch(err){toast(err.message)}};
@@ -208,6 +204,14 @@ if ($("#teamScoreForm")) {
 })();
 const adminPasswordInput = document.getElementById('adminPasswordInput');
 const togglePasswordBtn = document.getElementById('togglePasswordBtn');
+// Auto-refresh live scores every 15 seconds (15000 ms)
+setInterval(() => {
+  // Only refresh if the user isn't actively typing or using a dropdown
+  const tag = document.activeElement?.tagName;
+  if (tag !== 'INPUT' && tag !== 'SELECT' && tag !== 'TEXTAREA') {
+    refresh().catch((err) => console.error('Auto-refresh failed:', err));
+  }
+}, 15000);
 
 if (adminPasswordInput && togglePasswordBtn) {
   togglePasswordBtn.addEventListener('click', () => {
